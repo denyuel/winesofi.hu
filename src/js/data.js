@@ -115,7 +115,7 @@ export const SITE_DATA = {
       ],
       bottles: [
         { name: 'Fiora 2023', grape: 'Furmint', colorClass: 'bg-fiora_red', image: '/images/site/fiora-2023.png', price: '5 900 Ft' },
-        { name: 'Lunara 2022', grape: 'Olaszrizling', colorClass: 'bg-lunara_green', image: '/images/site/lunara-2022.png', price: '4 900 Ft' },
+        { name: 'Lunara 2022', grape: 'Olaszrizling', colorClass: 'bg-lunara_sage', image: '/images/site/lunara-2022.png', price: '4 900 Ft' },
         { name: 'Lunessa 2022', grape: 'Hordóválogatás', colorClass: 'bg-lunessa_gold', image: '/images/site/lunessa-2022.png', price: '6 900 Ft' }
       ]
     },
@@ -134,7 +134,7 @@ export const SITE_DATA = {
       ],
       bottles: [
         { name: 'Furmint 2023', grape: 'Fiora', colorClass: 'bg-fiora_red', image: '/images/site/fiora-2023.png', price: '5,900 HUF' },
-        { name: 'Welschriesling 2022', grape: 'Lunara', colorClass: 'bg-lunara_green', image: '/images/site/lunara-2022.png', price: '4,900 HUF' },
+        { name: 'Welschriesling 2022', grape: 'Lunara', colorClass: 'bg-lunara_sage', image: '/images/site/lunara-2022.png', price: '4,900 HUF' },
         { name: 'Barrel Selection 2022', grape: 'Lunessa', colorClass: 'bg-lunessa_gold', image: '/images/site/lunessa-2022.png', price: '6,900 HUF' }
       ]
     }

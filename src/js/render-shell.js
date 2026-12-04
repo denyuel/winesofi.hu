@@ -22,48 +22,48 @@ export function renderHeader(lang = 'hu', currentRoute = '/') {
           <img class="h-10 sm:h-11 w-auto" src="${esc(SITE_DATA.images.logo)}" alt="${esc(SITE_DATA.brand.name)}">
         </a>
 
-        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-vine">
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-charcoal">
           ${navItems
             .map((item) => {
               const active = item.href === currentRoute;
-              return `<a href="${esc(item.href)}" class="hover:text-amber_wine transition-colors ${active ? 'text-amber_wine font-semibold' : ''}">${esc(item.label)}</a>`;
+              return `<a href="${esc(item.href)}" class="hover:text-wine_orange_dark transition-colors ${active ? 'text-wine_orange_dark font-semibold' : ''}">${esc(item.label)}</a>`;
             })
             .join('')}
         </nav>
 
         <div class="flex items-center gap-2 sm:gap-2.5">
-          <a href="${esc(switchHref)}" lang="${lang === 'hu' ? 'en' : 'hu'}" class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-2.5 sm:px-3 py-1.5 rounded-full border border-parchment bg-white hover:border-champagne transition-colors text-vine">
+          <a href="${esc(switchHref)}" lang="${lang === 'hu' ? 'en' : 'hu'}" class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-2.5 sm:px-3 py-1.5 rounded-full border border-parchment bg-white hover:border-wine_orange transition-colors text-charcoal">
             <img class="w-4 h-4 rounded-full object-cover" src="${esc(switchFlag)}" alt="${esc(switchLabel)}">
             <span>${esc(switchLabel)}</span>
           </a>
 
-          <button type="button" data-open-cart class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-vine hover:bg-amber_wine text-white text-xs font-semibold uppercase tracking-[1.2px] transition-colors shadow-sm cursor-pointer">
-            <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+          <button type="button" data-open-cart class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-charcoal hover:bg-wine_orange_dark text-white text-xs font-semibold uppercase tracking-[1.2px] transition-colors shadow-sm cursor-pointer">
+            <svg class="w-4 h-4 text-wine_orange" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
             <span class="hidden sm:inline">${esc(cartText)}</span>
-            <span data-cart-badge class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-champagne text-vine text-[11px] font-bold">${summary.totalCount}</span>
+            <span data-cart-badge class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-wine_orange text-white text-[11px] font-bold">${summary.totalCount}</span>
           </button>
 
-          <a href="${esc(SITE_DATA.contact.phoneHref)}" data-phone-track class="hidden xl:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-parchment bg-white hover:border-champagne text-vine text-xs font-semibold transition-colors">
-            <svg class="w-3.5 h-3.5 text-amber_wine" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <a href="${esc(SITE_DATA.contact.phoneHref)}" data-phone-track class="hidden xl:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-parchment bg-white hover:border-wine_orange text-charcoal text-xs font-semibold transition-colors">
+            <svg class="w-3.5 h-3.5 text-wine_orange_dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
             <span>${esc(SITE_DATA.contact.phoneDisplay)}</span>
           </a>
 
-          <button id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false" class="lg:hidden p-2 rounded-full border border-parchment bg-white text-vine cursor-pointer">
+          <button id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false" class="lg:hidden p-2 rounded-full border border-parchment bg-white text-charcoal cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
         </div>
       </div>
 
       <div id="mobileMenu" class="hidden lg:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-md border-b border-parchment shadow-lg px-5 py-5 flex-col gap-3">
-        <div class="flex flex-col gap-2.5 text-sm font-semibold text-vine">
+        <div class="flex flex-col gap-2.5 text-sm font-semibold text-charcoal">
           ${navItems
             .map(
               (item) =>
-                `<a href="${esc(item.href)}" class="py-1.5 hover:text-amber_wine ${item.href === currentRoute ? 'text-amber_wine' : ''}">${esc(item.label)}</a>`
+                `<a href="${esc(item.href)}" class="py-1.5 hover:text-wine_orange_dark ${item.href === currentRoute ? 'text-wine_orange_dark' : ''}">${esc(item.label)}</a>`
             )
             .join('')}
           <div class="pt-2 border-t border-parchment flex flex-wrap gap-2">
-            <a href="${esc(SITE_DATA.contact.phoneHref)}" data-phone-track class="flex-1 py-2.5 px-4 rounded-full bg-vine text-white text-center text-xs uppercase tracking-[1.2px]">
+            <a href="${esc(SITE_DATA.contact.phoneHref)}" data-phone-track class="flex-1 py-2.5 px-4 rounded-full bg-charcoal text-white text-center text-xs uppercase tracking-[1.2px]">
               ${esc(SITE_DATA.contact.phoneDisplay)}
             </a>
           </div>
@@ -101,14 +101,14 @@ export function renderFooter(lang = 'hu') {
   const legal = SITE_DATA.legal[lang] || SITE_DATA.legal.hu;
 
   mount.innerHTML = `
-    <footer id="footer" class="w-full bg-vine text-white border-t border-white/10">
+    <footer id="footer" class="w-full bg-charcoal text-white border-t border-white/10">
       <div class="max-w-[1200px] mx-auto px-5 sm:px-8 pt-14 pb-10 grid grid-cols-1 md:grid-cols-12 gap-10">
         <div class="md:col-span-5 space-y-4">
           <div class="flex items-center gap-3">
             <img class="h-11 w-auto brightness-0 invert" src="${esc(SITE_DATA.images.logo)}" alt="${esc(SITE_DATA.brand.name)}">
             <div>
               <div class="font-serif text-xl font-bold tracking-wide text-white">${esc(SITE_DATA.brand.name)}</div>
-              <div class="text-xs uppercase tracking-[1.5px] text-champagne">${esc(isEn ? SITE_DATA.brand.taglineEn : SITE_DATA.brand.taglineHu)}</div>
+              <div class="text-xs uppercase tracking-[1.5px] text-wine_orange">${esc(isEn ? SITE_DATA.brand.taglineEn : SITE_DATA.brand.taglineHu)}</div>
             </div>
           </div>
           <p class="text-sm text-white/75 leading-relaxed max-w-sm">
@@ -119,18 +119,18 @@ export function renderFooter(lang = 'hu') {
             )}
           </p>
           <div class="flex flex-col gap-1.5 text-sm">
-            <a href="${esc(SITE_DATA.contact.phoneHref)}" data-phone-track class="text-champagne hover:text-white font-semibold transition-colors w-fit">${esc(SITE_DATA.contact.phoneDisplay)}</a>
-            <a href="mailto:${esc(SITE_DATA.contact.emailPrimary)}" class="text-white/80 hover:text-champagne transition-colors w-fit">${esc(SITE_DATA.contact.emailPrimary)}</a>
+            <a href="${esc(SITE_DATA.contact.phoneHref)}" data-phone-track class="text-wine_orange hover:text-white font-semibold transition-colors w-fit">${esc(SITE_DATA.contact.phoneDisplay)}</a>
+            <a href="mailto:${esc(SITE_DATA.contact.emailPrimary)}" class="text-white/80 hover:text-wine_orange transition-colors w-fit">${esc(SITE_DATA.contact.emailPrimary)}</a>
             <span class="text-xs text-white/60">${esc(SITE_DATA.contact.address)}</span>
           </div>
           <div class="flex items-center gap-3 pt-1">
-            <a href="${esc(SITE_DATA.contact.facebookUrl)}" target="_blank" rel="noopener noreferrer nofollow" class="p-2.5 rounded-full bg-white/10 hover:bg-champagne/25 transition-colors" aria-label="Facebook">
+            <a href="${esc(SITE_DATA.contact.facebookUrl)}" target="_blank" rel="noopener noreferrer nofollow" class="p-2.5 rounded-full bg-white/10 hover:bg-wine_orange/30 transition-colors" aria-label="Facebook">
               <img class="w-4 h-4 brightness-0 invert" src="${esc(SITE_DATA.images.facebookIcon)}" alt="Facebook">
             </a>
-            <a href="${esc(SITE_DATA.contact.instagramUrl)}" target="_blank" rel="noopener noreferrer nofollow" class="p-2.5 rounded-full bg-white/10 hover:bg-champagne/25 transition-colors" aria-label="Instagram">
+            <a href="${esc(SITE_DATA.contact.instagramUrl)}" target="_blank" rel="noopener noreferrer nofollow" class="p-2.5 rounded-full bg-white/10 hover:bg-wine_orange/30 transition-colors" aria-label="Instagram">
               <img class="w-4 h-4 brightness-0 invert" src="${esc(SITE_DATA.images.instagramIcon)}" alt="Instagram">
             </a>
-            <a href="${esc(SITE_DATA.contact.vineroofUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-white/20 text-xs font-semibold hover:border-champagne hover:text-champagne transition-colors">
+            <a href="${esc(SITE_DATA.contact.vineroofUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full border border-white/20 text-xs font-semibold hover:border-wine_orange hover:text-wine_orange transition-colors">
               Vine&amp;Roof
             </a>
           </div>
@@ -139,22 +139,22 @@ export function renderFooter(lang = 'hu') {
         <div class="md:col-span-3 space-y-3 text-sm">
           <div class="text-xs uppercase tracking-[1.5px] text-white/50 font-semibold">${isEn ? 'Navigation' : 'Navigáció'}</div>
           <ul class="space-y-2.5 text-white/75">
-            ${navItems.map((i) => `<li><a href="${esc(i.href)}" class="hover:text-champagne transition-colors">${esc(i.label)}</a></li>`).join('')}
+            ${navItems.map((i) => `<li><a href="${esc(i.href)}" class="hover:text-wine_orange transition-colors">${esc(i.label)}</a></li>`).join('')}
           </ul>
         </div>
 
         <div class="md:col-span-4 space-y-3 text-sm">
           <div class="text-xs uppercase tracking-[1.5px] text-white/50 font-semibold">${isEn ? 'Information & Legal' : 'Információk & Jogi adatok'}</div>
           <ul class="space-y-2.5 text-white/75">
-            <li><button type="button" data-footer-info="imprint" class="text-left hover:text-champagne transition-colors cursor-pointer">${esc(legal.imprint.title)}</button></li>
-            <li><button type="button" data-footer-info="shipping" class="text-left hover:text-champagne transition-colors cursor-pointer">${esc(legal.shipping.title)}</button></li>
-            <li><button type="button" data-footer-info="privacy" class="text-left hover:text-champagne transition-colors cursor-pointer">${esc(legal.privacy.title)}</button></li>
-            <li><button type="button" data-footer-info="cookies" class="text-left hover:text-champagne transition-colors cursor-pointer">${esc(legal.cookies.title)}</button></li>
+            <li><button type="button" data-footer-info="imprint" class="text-left hover:text-wine_orange transition-colors cursor-pointer">${esc(legal.imprint.title)}</button></li>
+            <li><button type="button" data-footer-info="shipping" class="text-left hover:text-wine_orange transition-colors cursor-pointer">${esc(legal.shipping.title)}</button></li>
+            <li><button type="button" data-footer-info="privacy" class="text-left hover:text-wine_orange transition-colors cursor-pointer">${esc(legal.privacy.title)}</button></li>
+            <li><button type="button" data-footer-info="cookies" class="text-left hover:text-wine_orange transition-colors cursor-pointer">${esc(legal.cookies.title)}</button></li>
           </ul>
         </div>
       </div>
 
-      <div class="border-t border-white/10 bg-black/20">
+      <div class="border-t border-white/10 bg-black/25">
         <div class="max-w-[1200px] mx-auto px-5 sm:px-8 pt-5 pb-20 sm:pb-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/60">
           <div>Copyright © ${esc(SITE_DATA.brand.copyrightYear)} <span class="text-white font-semibold">${esc(SITE_DATA.brand.name)}</span> · 18+</div>
           <a href="${esc(SITE_DATA.brand.credit.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 opacity-85 hover:opacity-100 transition-opacity">
@@ -176,8 +176,8 @@ function initFooterInfoModal(lang) {
   modalMount.innerHTML = `
     <div id="footerInfoModal" role="dialog" aria-modal="true" aria-labelledby="footerInfoModalTitle" class="hidden fixed inset-0 z-[110] bg-black/75 backdrop-blur-sm items-center justify-center p-4">
       <div class="bg-white text-slate_copy max-w-xl w-full max-h-[85vh] overflow-y-auto rounded-3xl p-6 sm:p-8 relative shadow-2xl border border-parchment">
-        <button id="footerInfoModalClose" type="button" aria-label="Close" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-linen border border-parchment hover:border-champagne text-vine flex items-center justify-center cursor-pointer text-xl leading-none">&times;</button>
-        <h3 id="footerInfoModalTitle" class="font-serif font-bold text-2xl sm:text-3xl text-vine pr-10 mb-4"></h3>
+        <button id="footerInfoModalClose" type="button" aria-label="Close" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-linen border border-parchment hover:border-wine_orange text-charcoal flex items-center justify-center cursor-pointer text-xl leading-none">&times;</button>
+        <h3 id="footerInfoModalTitle" class="font-serif font-bold text-2xl sm:text-3xl text-ink pr-10 mb-4"></h3>
         <div id="footerInfoModalBody" class="space-y-3 text-sm sm:text-[15px] leading-relaxed text-slate_copy"></div>
         <div id="footerInfoModalActions" class="hidden pt-5 mt-5 border-t border-parchment flex flex-wrap gap-3"></div>
       </div>
@@ -257,15 +257,15 @@ export function renderAgeModal(lang = 'hu') {
 
   const isEn = lang === 'en';
   mount.innerHTML = `
-    <div id="ageModalOverlay" class="fixed inset-0 z-[130] bg-vine/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="bg-linen border border-champagne/40 rounded-3xl max-w-md w-full p-8 text-center shadow-2xl space-y-5">
+    <div id="ageModalOverlay" class="fixed inset-0 z-[130] bg-charcoal/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-linen border border-wine_orange/40 rounded-3xl max-w-md w-full p-8 text-center shadow-2xl space-y-5">
         <span class="eyebrow-pill">Wine&amp;Sofi · 18+</span>
         <h2 class="title text-2xl sm:text-3xl">${isEn ? 'Are you 18 or older?' : 'Elmúltál már 18 éves?'}</h2>
         <p class="basic-text">
           ${isEn ? 'You must be of legal drinking age in your country to browse and order wines from our boutique winery.' : 'A weboldal megtekintéséhez és a borrendeléshez legalább 18 évesnek kell lenned.'}
         </p>
         <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
-          <button id="ageAcceptBtn" type="button" class="btn-primary w-full sm:w-auto">
+          <button id="ageAcceptBtn" type="button" class="btn-orange w-full sm:w-auto">
             ${isEn ? 'Yes, I am 18+' : 'Igen, elmúltam 18 éves'}
           </button>
         </div>
@@ -293,12 +293,12 @@ export function renderFloatingCta(lang = 'hu') {
 
   mount.innerHTML = `
     <div class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex items-center gap-2.5">
-      <button type="button" data-open-cart id="floatingCartBtn" class="hidden items-center gap-2 px-4 py-3 rounded-full bg-champagne hover:bg-vine hover:text-white text-vine text-xs sm:text-sm font-bold shadow-xl transition-all cursor-pointer">
+      <button type="button" data-open-cart id="floatingCartBtn" class="hidden items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-wine_orange to-wine_orange_dark hover:from-charcoal hover:to-charcoal text-white text-xs sm:text-sm font-bold shadow-xl transition-all cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/></svg>
         <span>${isEn ? 'Cart' : 'Kosár'} (<span data-cart-badge>0</span>)</span>
       </button>
-      <a href="${esc(SITE_DATA.contact.phoneHref)}" data-phone-track class="inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-full bg-vine hover:bg-amber_wine text-white text-xs sm:text-sm font-semibold shadow-xl transition-all hover:-translate-y-0.5">
-        <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      <a href="${esc(SITE_DATA.contact.phoneHref)}" data-phone-track class="inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-full bg-charcoal hover:bg-wine_orange_dark text-white text-xs sm:text-sm font-semibold shadow-xl transition-all hover:-translate-y-0.5">
+        <svg class="w-4 h-4 text-wine_orange" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
         <span class="hidden sm:inline">${esc(SITE_DATA.contact.phoneDisplay)}</span>
         <span class="sm:hidden">${isEn ? 'Call' : 'Hívás'}</span>
       </a>

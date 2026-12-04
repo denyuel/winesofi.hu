@@ -30,7 +30,7 @@ export function showToast(message, isError = false) {
   toast.textContent = message;
   toast.className = isError
     ? 'fixed top-20 right-4 sm:right-6 z-[120] max-w-sm px-5 py-3.5 rounded-2xl shadow-xl border border-fiora_red bg-white text-fiora_red text-xs sm:text-sm font-semibold transition-all duration-300'
-    : 'fixed top-20 right-4 sm:right-6 z-[120] max-w-sm px-5 py-3.5 rounded-2xl shadow-xl border border-champagne bg-vine text-white text-xs sm:text-sm font-semibold transition-all duration-300';
+    : 'fixed top-20 right-4 sm:right-6 z-[120] max-w-sm px-5 py-3.5 rounded-2xl shadow-xl border border-wine_orange bg-charcoal text-white text-xs sm:text-sm font-semibold transition-all duration-300';
 
   clearTimeout(window.__winesofiToastTimer);
   window.__winesofiToastTimer = setTimeout(() => {

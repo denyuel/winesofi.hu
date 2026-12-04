@@ -8,17 +8,17 @@ export default {
     extend: {
       colors: {
         linen: '#FAF9F6',
-        parchment: '#E6E2D8',
-        vine: '#1E241C',
-        vine_soft: '#2B3328',
-        slate_copy: '#545B51',
-        champagne: '#C8A86B',
-        champagne_light: '#F5E6C4',
-        amber_wine: '#C97A2B',
-        amber_wine_dark: '#A8621E',
-        vine_green: '#5D7430',
+        parchment: '#E6E1D6',
+        charcoal: '#1D1D1B',
+        ink: '#0F172A',
+        slate_copy: '#57534E',
+        wine_orange: '#F49716',
+        wine_orange_dark: '#D07C1F',
+        champagne: '#D4AF37',
+        champagne_light: '#F3DFAA',
+        wine_teal: '#007589',
         fiora_red: '#C76D5C',
-        lunara_green: '#7E9E84',
+        lunara_sage: '#7E9E84',
         lunessa_gold: '#A39356'
       },
       fontFamily: {
