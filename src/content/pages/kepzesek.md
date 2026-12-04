@@ -12,15 +12,15 @@ A kurzusok 4-8 fős csoportokban zajlanak Badacsonyban, de modultól függően l
 
 Lehetséges modulok:
 
-**1. A szőlőmetszés alapjai: **Sajátítsd el a szelíd metszés technikáját, mely kíméletes a növénnyel és kiváló minőségű szőlőtermés előállítására alakalmas.
+**1. A szőlőmetszés alapjai:** Sajátítsd el a szelíd metszés technikáját, mely kíméletes a növénnyel és kiváló minőségű szőlőtermés előállítására alkalmas.
 
-**2. Általános szőlészeti ismeretek: **Ismerd meg a szőlőtermesztés alapjait, beleértve a szőlőtelepítést, talajmunkálatokat és növényvédelmi lehetőségeket.
+**2. Általános szőlészeti ismeretek:** Ismerd meg a szőlőtermesztés alapjait, beleértve a szőlőtelepítést, talajmunkálatokat és növényvédelmi lehetőségeket.
 
-**3. Borászat alapjai: **Fedezd fel a borkészítés folyamatát. Többek között a mustkezelést, erjesztést, és a borstabilizálási folyamatokat és a legújabb borászati technológiákat.
+**3. Borászat alapjai:** Fedezd fel a borkészítés folyamatát. Többek között a mustkezelést, erjesztést, és a borstabilizálási folyamatokat és a legújabb borászati technológiákat.
 
 **4. Professzionális borkóstolás:** Sajátítsd el a különböző borkóstolási technikákat, ismerd fel a hazai és külföldi borok jellegzetes ízeit.
 
-**5. Marketing: **Tanuld meg a borászati termékek piacra juttatásának alapvető eszközeit és stratégiáit, fedezd fel a magyar borpiac adta lehetőségeket.
+**5. Marketing:** Tanuld meg a borászati termékek piacra juttatásának alapvető eszközeit és stratégiáit, fedezd fel a magyar borpiac adta lehetőségeket.
 
 
 <div class="flex overflow-x-auto lg:overflow-x-hidden overflow-y-hidden gap-2 h-full">

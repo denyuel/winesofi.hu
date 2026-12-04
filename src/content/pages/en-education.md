@@ -12,11 +12,11 @@ Courses are held in groups of 4-8 people in Badacsony, but depending on the modu
 
 Possible modules include:
 
-1. **Fundamentals of grape pruning: **Learn the technique of soft pruning, which is gentle on the plant and suitable for producing high-quality grape yields.
+1. **Fundamentals of grape pruning:** Learn the technique of soft pruning, which is gentle on the plant and suitable for producing high-quality grape yields.
 1. **General viticulture knowledge:** Understand the basics of grape cultivation, including vine planting, soil work, and plant protection options.
-1. **Basics of winemaking: **Discover the process of making wine, including must treatment, fermentation, wine stabilisation processes, and the latest winemaking technologies.
-1. **Professional wine tasting: **Master various wine tasting techniques and recognize the distinctive flavours of domestic and international wines.
-1. **Marketing: **Learn the basic tools and strategies for marketing winery products, and explore the opportunities in the Hungarian wine market.
+1. **Basics of winemaking:** Discover the process of making wine, including must treatment, fermentation, wine stabilisation processes, and the latest winemaking technologies.
+1. **Professional wine tasting:** Master various wine tasting techniques and recognize the distinctive flavours of domestic and international wines.
+1. **Marketing:** Learn the basic tools and strategies for marketing winery products, and explore the opportunities in the Hungarian wine market.
 
 <div class="flex overflow-x-auto lg:overflow-x-hidden overflow-y-hidden gap-2 h-full">
   <div class="flex-shrink-0 h-full w-full sm:w-1/2 lg:w-1/3">
