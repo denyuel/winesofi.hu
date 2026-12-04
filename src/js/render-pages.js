@@ -199,9 +199,9 @@ function productCardHtml(p, qtyInCart, lang) {
           }
           <img src="${esc(p.image)}" alt="${esc(p.title)}" class="max-h-56 w-auto object-contain ${out ? 'grayscale opacity-60' : ''}" loading="lazy">
         </div>
-        <div class="text-xs font-bold uppercase tracking-[1.2px] text-wine_orange_dark mb-1">${esc(p.meta || '')}</div>
-        <h3 class="title text-xl sm:text-2xl mb-2.5">${esc(p.title)}</h3>
-        <p class="basic-text text-sm mb-5">${esc(p.description)}</p>
+        <div class="text-xs font-bold uppercase tracking-[1.2px] text-wine_orange_dark mb-1 min-h-[2rem] flex items-center">${esc(p.meta || '')}</div>
+        <h3 class="title text-xl sm:text-2xl mb-2.5 min-h-[3.5rem] flex items-center">${esc(p.title)}</h3>
+        <p class="basic-text text-sm mb-5 min-h-[4.5rem]">${esc(p.description)}</p>
       </div>
 
       <div class="pt-4 border-t border-parchment flex items-center justify-between gap-3">
@@ -256,10 +256,10 @@ export function renderHome(lang = 'hu') {
             ${esc(h.subtitle)}
           </p>
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
-            <a href="${esc(h.primaryCta.href)}" class="btn-hero-white">${esc(h.primaryCta.label)}</a>
+            <a href="${esc(h.primaryCta.href)}" class="btn-hero-white h-12">${esc(h.primaryCta.label)}</a>
             ${
               bundle
-                ? `<button type="button" data-add-product="${esc(bundle.id)}" data-open-on-add class="px-6 py-3.5 rounded-full border border-white/55 bg-white/15 backdrop-blur-md hover:bg-charcoal hover:border-charcoal text-white text-xs sm:text-sm font-semibold uppercase tracking-[1.2px] transition-all cursor-pointer">${esc(h.bundleCta.label)}</button>`
+                ? `<button type="button" data-add-product="${esc(bundle.id)}" data-open-on-add class="inline-flex items-center justify-center h-12 px-6 rounded-full border border-white/55 bg-white/15 backdrop-blur-md hover:bg-charcoal hover:border-charcoal text-white text-xs sm:text-sm font-semibold uppercase tracking-[1.2px] transition-all cursor-pointer">${esc(h.bundleCta.label)}</button>`
                 : ''
             }
           </div>
@@ -272,15 +272,17 @@ export function renderHome(lang = 'hu') {
           </div>
         </div>
 
-        <div class="lg:col-span-5 grid grid-cols-3 gap-2 sm:gap-3 items-end">
+        <div class="lg:col-span-5 grid grid-cols-3 gap-2 sm:gap-3 items-stretch">
           ${h.bottles
             .map(
               (b) => `
-            <a href="${esc(h.primaryCta.href)}" class="group flex flex-col items-center text-center bg-white/95 border border-white/60 hover:border-charcoal rounded-2xl sm:rounded-3xl p-2 sm:p-4 shadow-xl transition-all hover:-translate-y-1">
+            <a href="${esc(h.primaryCta.href)}" class="group h-full flex flex-col items-center justify-between text-center bg-white/95 border border-white/60 hover:border-charcoal rounded-2xl sm:rounded-3xl p-2 sm:p-4 shadow-xl transition-all hover:-translate-y-1">
               <img src="${esc(b.image)}" alt="${esc(b.name)}" class="h-32 sm:h-48 w-auto object-contain mb-2 sm:mb-3">
-              <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white ${esc(b.colorClass)} mb-1 max-w-full truncate">${esc(b.grape)}</span>
-              <div class="font-serif font-bold text-xs sm:text-sm text-ink">${esc(b.name)}</div>
-              <div class="text-[11px] text-wine_orange_deep font-bold mt-0.5">${esc(b.price)}</div>
+              <div class="w-full flex flex-col items-center">
+                <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white ${esc(b.colorClass)} mb-1 max-w-full truncate">${esc(b.grape)}</span>
+                <div class="font-serif font-bold text-xs sm:text-sm text-ink min-h-[2.25rem] flex items-center justify-center leading-tight">${esc(b.name)}</div>
+                <div class="text-[11px] text-wine_orange_deep font-bold mt-0.5">${esc(b.price)}</div>
+              </div>
             </a>`
             )
             .join('')}

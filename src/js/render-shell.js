@@ -32,23 +32,23 @@ export function renderHeader(lang = 'hu', currentRoute = '/') {
         </nav>
 
         <div class="flex items-center gap-2 sm:gap-2.5">
-          <a href="${esc(switchHref)}" lang="${lang === 'hu' ? 'en' : 'hu'}" class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-2.5 sm:px-3 py-1.5 rounded-full border border-parchment bg-white hover:border-wine_orange transition-colors text-charcoal">
+          <a href="${esc(switchHref)}" lang="${lang === 'hu' ? 'en' : 'hu'}" class="inline-flex items-center justify-center gap-1.5 h-10 text-xs font-semibold uppercase tracking-wider px-3 sm:px-3.5 rounded-full border border-parchment bg-white hover:border-wine_orange transition-colors text-charcoal">
             <img class="w-4 h-4 rounded-full object-cover" src="${esc(switchFlag)}" alt="${esc(switchLabel)}">
             <span>${esc(switchLabel)}</span>
           </a>
 
-          <button type="button" data-open-cart class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-wine_orange to-wine_orange_dark hover:from-wine_orange_deep hover:to-charcoal text-white text-xs font-bold uppercase tracking-[1.2px] transition-all shadow-sm cursor-pointer">
+          <button type="button" data-open-cart class="inline-flex items-center justify-center gap-2 h-10 px-4 rounded-full bg-gradient-to-r from-wine_orange to-wine_orange_dark hover:from-wine_orange_deep hover:to-charcoal text-white text-xs font-bold uppercase tracking-[1.2px] transition-all shadow-sm cursor-pointer">
             <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
             <span class="hidden sm:inline">${esc(cartText)}</span>
             <span data-cart-badge class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-wine_orange_deep text-[11px] font-bold">${summary.totalCount}</span>
           </button>
 
-          <a href="${esc(SITE_DATA.contact.phoneHref)}" data-phone-track class="hidden xl:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-parchment bg-white hover:border-wine_orange text-charcoal text-xs font-semibold transition-colors">
+          <a href="${esc(SITE_DATA.contact.phoneHref)}" data-phone-track class="hidden xl:inline-flex items-center justify-center gap-1.5 h-10 px-4 rounded-full border border-parchment bg-white hover:border-wine_orange text-charcoal text-xs font-semibold transition-colors">
             <svg class="w-3.5 h-3.5 text-wine_orange_dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
             <span>${esc(SITE_DATA.contact.phoneDisplay)}</span>
           </a>
 
-          <button id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false" class="lg:hidden p-2 rounded-full border border-parchment bg-white text-charcoal cursor-pointer">
+          <button id="mobileMenuBtn" type="button" aria-label="Menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-parchment bg-white text-charcoal cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
         </div>
@@ -157,9 +157,9 @@ export function renderFooter(lang = 'hu') {
       <div class="wine-orange-hero text-white">
         <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/95">
           <div>Copyright © ${esc(SITE_DATA.brand.copyrightYear)} <span class="font-bold">${esc(SITE_DATA.brand.name)}</span> · 18+</div>
-          <a href="${esc(SITE_DATA.brand.credit.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 opacity-95 hover:opacity-100 transition-opacity">
+          <a href="${esc(SITE_DATA.brand.credit.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 opacity-95 hover:opacity-100 transition-opacity">
             <span>${esc(isEn ? SITE_DATA.brand.credit.labelEn : SITE_DATA.brand.credit.labelHu)}</span>
-            <img class="h-7 w-auto object-contain" src="${esc(SITE_DATA.brand.credit.logo)}" alt="${esc(SITE_DATA.brand.credit.name)}">
+            <img class="h-11 sm:h-12 w-auto object-contain" src="${esc(SITE_DATA.brand.credit.logo)}" alt="${esc(SITE_DATA.brand.credit.name)}">
           </a>
         </div>
       </div>
@@ -293,11 +293,11 @@ export function renderFloatingCta(lang = 'hu') {
 
   mount.innerHTML = `
     <div id="floatingCtaContainer" class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex items-center gap-2.5 transition-all duration-300">
-      <button type="button" data-open-cart id="floatingCartBtn" class="hidden items-center gap-2 px-4 py-3 rounded-full bg-white/95 backdrop-blur-md border-2 border-wine_orange hover:bg-wine_orange text-wine_orange_deep hover:text-white text-xs sm:text-sm font-bold shadow-xl transition-all cursor-pointer">
+      <button type="button" data-open-cart id="floatingCartBtn" class="hidden items-center justify-center gap-2 h-11 px-4 rounded-full bg-white/95 backdrop-blur-md border-2 border-wine_orange hover:bg-wine_orange text-wine_orange_deep hover:text-white text-xs sm:text-sm font-bold shadow-xl transition-all cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/></svg>
         <span>${isEn ? 'Cart' : 'Kosár'} (<span data-cart-badge>0</span>)</span>
       </button>
-      <a href="${esc(SITE_DATA.contact.phoneHref)}" data-phone-track class="inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-full bg-white/95 backdrop-blur-md border-2 border-wine_orange hover:bg-charcoal hover:border-charcoal text-charcoal hover:text-white text-xs sm:text-sm font-bold shadow-xl transition-all hover:-translate-y-0.5">
+      <a href="${esc(SITE_DATA.contact.phoneHref)}" data-phone-track class="inline-flex items-center justify-center gap-2 h-11 px-4 sm:px-5 rounded-full bg-white/95 backdrop-blur-md border-2 border-wine_orange hover:bg-charcoal hover:border-charcoal text-charcoal hover:text-white text-xs sm:text-sm font-bold shadow-xl transition-all hover:-translate-y-0.5">
         <svg class="w-4 h-4 text-wine_orange_dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
         <span class="hidden sm:inline">${esc(SITE_DATA.contact.phoneDisplay)}</span>
         <span class="sm:hidden">${isEn ? 'Call' : 'Hívás'}</span>
