@@ -17,7 +17,7 @@ Symptoms are not always obvious at first: leaf yellowing, asymmetric shoot growt
 **References**
 
 
-** NÉBIH** – Official information on flavescence dorée in Hungary (phytoplasma, vector, spread)
-** Agro BASF** – Overview of phytoplasma and plant health background
-** Bene et al. (2025)** – Flavescence Dorée and Grapevine Susceptibility: From Host Pathogen Interaction to Cultivar Categorization
-** Pierro et al. (2024)** – Genetic diversity of phytoplasmas associated with flavescence dorée at vineyard scale on the Ischia Island (Campania, Italy)
+- **NÉBIH** – Official information on flavescence dorée in Hungary (phytoplasma, vector, spread)
+- **Agro BASF** – Overview of phytoplasma and plant health background
+- **Bene et al. (2025)** – Flavescence Dorée and Grapevine Susceptibility: From Host Pathogen Interaction to Cultivar Categorization
+- **Pierro et al. (2024)** – Genetic diversity of phytoplasmas associated with flavescence dorée at vineyard scale on the Ischia Island (Campania, Italy)

@@ -15,12 +15,12 @@ Budburst marks the first visible green shoot tips from the bud — one of the mo
 Why pruning matters?
 
 
-Pruning serves as a load management tool. A vine has many buds, but only some should develop into shoots — those in favorable positions likely to yield good clusters. During pruning, unwanted buds are removed so the vine’s energy is focused on the remaining buds’ growth and cluster formation. Too many buds can disperse the vine’s energy, leading to weak shoots, loose clusters, and lower quality. Too few buds can reduce yield and hinder sustainable development. One approach is calculating pruning ratios relative to vine size and condition to ensure optimal shoot numbers at the start of the growing season. After budburst, the vine continuously increases hotosynthetic activity. Green leaves capture light and produce carbohydrates, which the vine uses to grow shoots, form inflorescences, and ripen berries. Vegetative growth and flowering progress in parallel during spring, steadily increasing energy use. Growers must also manage soil cultivation, nutrient supply, and pathogen protection to support healthy development. Monitoring soil moisture and nutrient levels post-pruning ensures new shoots grow rapidly and evenly.
+Pruning serves as a load management tool. A vine has many buds, but only some should develop into shoots — those in favorable positions likely to yield good clusters. During pruning, unwanted buds are removed so the vine’s energy is focused on the remaining buds’ growth and cluster formation. Too many buds can disperse the vine’s energy, leading to weak shoots, loose clusters, and lower quality. Too few buds can reduce yield and hinder sustainable development. One approach is calculating pruning ratios relative to vine size and condition to ensure optimal shoot numbers at the start of the growing season. After budburst, the vine continuously increases photosynthetic activity. Green leaves capture light and produce carbohydrates, which the vine uses to grow shoots, form inflorescences, and ripen berries. Vegetative growth and flowering progress in parallel during spring, steadily increasing energy use. Growers must also manage soil cultivation, nutrient supply, and pathogen protection to support healthy development. Monitoring soil moisture and nutrient levels post-pruning ensures new shoots grow rapidly and evenly.
 
 
 **References**
 
 
-** Linsley-Noakes, G.C., &amp; Allan, P. (1994).** Comparison of models predicting budburst of grapevines (Vitis vinifera L.) in different climates. Journal of Horticultural Science, 69(3), 347–359.
-** Camargo-A, A., et al. (2022).** The effect of temperature thresholds on grapevine phenology. Scientia Horticulturae, 292, 110634.
-** Piña-Rey, A., et al. (2022).** Phenological model to predict budbreak and flowering dates of Vitis vinifera. Plants, 10(3), 502.
+- **Linsley-Noakes, G.C., & Allan, P. (1994).** Comparison of models predicting budburst of grapevines (Vitis vinifera L.) in different climates. Journal of Horticultural Science, 69(3), 347–359.
+- **Camargo-A, A., et al. (2022).** The effect of temperature thresholds on grapevine phenology. Scientia Horticulturae, 292, 110634.
+- **Piña-Rey, A., et al. (2022).** Phenological model to predict budbreak and flowering dates of Vitis vinifera. Plants, 10(3), 502.

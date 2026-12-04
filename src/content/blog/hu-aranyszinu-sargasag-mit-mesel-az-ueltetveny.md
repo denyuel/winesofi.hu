@@ -17,7 +17,7 @@ Magyarországon az aranyszínű sárgaságot okozó fitoplazmát 2013 augusztus�
 
 A tünetek kezdetben nem mindig egyértelműek: a levelek sárgulása, a hajtások féloldalas növekedése, a fürtök gyengülése és a levélsodródás fokozatosan alakul ki, gyakran csak nyár közepétől őszig. A betegség ezért különösen alattomos: sokszor csak akkor derül ki a jelenléte, amikor a tőke már jelentősen károsodott.
 
-A szőlőtermesztők számára a legfontosabb tanulság, hogy a betegség megjelenését korán észlelni és kezelni kell, mert a késői felismerés — kombinálva a nem megfelelő védekezéssel — akár több éven belül tőkék elhalás��hoz és nagy terméskieséshez is vezethet. A fitoplazma nem veszélyes az emberi egészségre, viszont gazdasági és termelési problémákat okozhat, ezért a hatóságok és a gazdák együttműködése kulcsfontosságú a megelőzésben és a védekezésben.
+A szőlőtermesztők számára a legfontosabb tanulság, hogy a betegség megjelenését korán észlelni és kezelni kell, mert a késői felismerés — kombinálva a nem megfelelő védekezéssel — akár több éven belül tőkék elhalásához és nagy terméskieséshez is vezethet. A fitoplazma nem veszélyes az emberi egészségre, viszont gazdasági és termelési problémákat okozhat, ezért a hatóságok és a gazdák együttműködése kulcsfontosságú a megelőzésben és a védekezésben.
 
 
 ### Hivatkozások

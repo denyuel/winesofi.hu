@@ -9,7 +9,7 @@ summary: "Szüret. A szüreti időszak a szőlőtermesztés egyik legfontosabb �
 
 **Szüret**
 
-A szüreti időszak a szőlőtermesztés egyik legfontosabb és legizgalmasabb r��sze. A szőlőszüret nem csupán a termés betakarításáról szól, hanem egy komplex folyamat része, amelynek célja a legjobb minőségű szőlő elérése a bor készítéséhez. Ebben a bejegyzésben a szüret szakmai aspektusait és a modern technikák alkalmazását vizsgáljuk.
+A szüreti időszak a szőlőtermesztés egyik legfontosabb és legizgalmasabb része. A szőlőszüret nem csupán a termés betakarításáról szól, hanem egy komplex folyamat része, amelynek célja a legjobb minőségű szőlő elérése a bor készítéséhez. Ebben a bejegyzésben a szüret szakmai aspektusait és a modern technikák alkalmazását vizsgáljuk.
 
 **A szüret időpontja**
 
@@ -29,6 +29,7 @@ A klímaváltozás jelentős hatással van a szőlőtermesztésre és a szüret 
 
 - Egy 2021-es tanulmány, amelyet a **Journal of Wine Research** publikált, kimutatta, hogy a globális felmelegedés következtében a savtartalom csökkenése a szőlőszemekben 20%-kal nőtt az elmúlt két évtizedben, míg a cukortartalom 10%-kal emelkedett (Jones et al., 2021).
 - A **California State University** által végzett kutatás szerint a savak csökkenése és az alkohol szint növekedése a borok ízprofiljára is hatással van, gyakran nehézkesebbé és kevésbé frissé válva (Williams et al., 2020).
+
 **Szüret és borászati trendek**
 
 A modern borászatban a trendek folyamatosan változnak, és a borászok egyre inkább figyelembe veszik a szőlő érettségének különböző tényezőit. Az alacsonyabb alkoholtartalmú borok népszerűsége növekszik, mivel ezek a borok frissebbek és könnyedebbek, ami a klímaváltozás hatásaival szembeni válaszként jelenik meg.

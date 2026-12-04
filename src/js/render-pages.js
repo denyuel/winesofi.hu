@@ -263,22 +263,22 @@ export function renderHome(lang = 'hu') {
                 : ''
             }
           </div>
-          <div class="grid grid-cols-2 sm:flex sm:flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2.5 pt-2 text-xs sm:text-sm text-white/95 font-medium">
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2.5 pt-2 text-xs sm:text-sm text-white/95 font-medium text-left">
             ${h.highlights
               .map(
-                (item) => `<span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>${esc(item)}</span>`
+                (item) => `<span class="inline-flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-white mt-2 shrink-0"></span><span>${esc(item)}</span></span>`
               )
               .join('')}
           </div>
         </div>
 
-        <div class="lg:col-span-5 grid grid-cols-3 gap-3 items-end">
+        <div class="lg:col-span-5 grid grid-cols-3 gap-2 sm:gap-3 items-end">
           ${h.bottles
             .map(
               (b) => `
-            <a href="${esc(h.primaryCta.href)}" class="group flex flex-col items-center text-center bg-white/95 border border-white/60 hover:border-charcoal rounded-3xl p-3 sm:p-4 shadow-xl transition-all hover:-translate-y-1">
-              <img src="${esc(b.image)}" alt="${esc(b.name)}" class="h-36 sm:h-48 w-auto object-contain mb-3">
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider text-white ${esc(b.colorClass)} mb-1">${esc(b.grape)}</span>
+            <a href="${esc(h.primaryCta.href)}" class="group flex flex-col items-center text-center bg-white/95 border border-white/60 hover:border-charcoal rounded-2xl sm:rounded-3xl p-2 sm:p-4 shadow-xl transition-all hover:-translate-y-1">
+              <img src="${esc(b.image)}" alt="${esc(b.name)}" class="h-32 sm:h-48 w-auto object-contain mb-2 sm:mb-3">
+              <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white ${esc(b.colorClass)} mb-1 max-w-full truncate">${esc(b.grape)}</span>
               <div class="font-serif font-bold text-xs sm:text-sm text-ink">${esc(b.name)}</div>
               <div class="text-[11px] text-wine_orange_deep font-bold mt-0.5">${esc(b.price)}</div>
             </a>`

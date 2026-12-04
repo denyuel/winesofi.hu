@@ -19,18 +19,22 @@ export function getCounterpartUrl(currentRoute = '/', lang = 'hu') {
 }
 
 export function showToast(message, isError = false) {
+  // Suppress toast while slide-over cart drawer is already open on top-right
+  const cartOpen = document.getElementById('cartDrawerBackdrop')?.classList.contains('flex');
+  if (cartOpen && !isError) return;
+
   let toast = document.getElementById('winesofiToast');
   if (!toast) {
     toast = document.createElement('div');
     toast.id = 'winesofiToast';
     toast.className =
-      'fixed top-20 right-4 sm:right-6 z-[120] max-w-sm px-5 py-3.5 rounded-2xl shadow-xl border text-xs sm:text-sm font-semibold transition-all duration-300 translate-y-2 opacity-0 pointer-events-none';
+      'fixed bottom-20 left-4 sm:bottom-6 sm:left-6 z-[120] max-w-sm px-5 py-3.5 rounded-2xl shadow-xl border text-xs sm:text-sm font-semibold transition-all duration-300 translate-y-2 opacity-0 pointer-events-none';
     document.body.appendChild(toast);
   }
   toast.textContent = message;
   toast.className = isError
-    ? 'fixed top-20 right-4 sm:right-6 z-[120] max-w-sm px-5 py-3.5 rounded-2xl shadow-xl border border-fiora_red bg-white text-fiora_red text-xs sm:text-sm font-semibold transition-all duration-300'
-    : 'fixed top-20 right-4 sm:right-6 z-[120] max-w-sm px-5 py-3.5 rounded-2xl shadow-xl border border-wine_orange bg-charcoal text-white text-xs sm:text-sm font-semibold transition-all duration-300';
+    ? 'fixed bottom-20 left-4 sm:bottom-6 sm:left-6 z-[120] max-w-sm px-5 py-3.5 rounded-2xl shadow-xl border border-fiora_red bg-white text-fiora_red text-xs sm:text-sm font-semibold transition-all duration-300'
+    : 'fixed bottom-20 left-4 sm:bottom-6 sm:left-6 z-[120] max-w-sm px-5 py-3.5 rounded-2xl shadow-xl border border-wine_orange bg-charcoal text-white text-xs sm:text-sm font-semibold transition-all duration-300';
 
   clearTimeout(window.__winesofiToastTimer);
   window.__winesofiToastTimer = setTimeout(() => {
