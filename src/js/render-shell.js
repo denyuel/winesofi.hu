@@ -155,7 +155,7 @@ export function renderFooter(lang = 'hu') {
       </div>
 
       <div class="wine-orange-hero text-white">
-        <div class="max-w-[1200px] mx-auto px-5 sm:px-8 pt-4 pb-20 sm:pb-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/95">
+        <div class="max-w-[1200px] mx-auto px-5 sm:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/95">
           <div>Copyright © ${esc(SITE_DATA.brand.copyrightYear)} <span class="font-bold">${esc(SITE_DATA.brand.name)}</span> · 18+</div>
           <a href="${esc(SITE_DATA.brand.credit.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 opacity-95 hover:opacity-100 transition-opacity">
             <span>${esc(isEn ? SITE_DATA.brand.credit.labelEn : SITE_DATA.brand.credit.labelHu)}</span>
@@ -292,18 +292,33 @@ export function renderFloatingCta(lang = 'hu') {
   const isEn = lang === 'en';
 
   mount.innerHTML = `
-    <div class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex items-center gap-2.5">
-      <button type="button" data-open-cart id="floatingCartBtn" class="hidden items-center gap-2 px-4 py-3 rounded-full bg-white border-2 border-wine_orange hover:bg-wine_orange text-wine_orange_deep hover:text-white text-xs sm:text-sm font-bold shadow-xl transition-all cursor-pointer">
+    <div id="floatingCtaContainer" class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex items-center gap-2.5 transition-all duration-300">
+      <button type="button" data-open-cart id="floatingCartBtn" class="hidden items-center gap-2 px-4 py-3 rounded-full bg-white/95 backdrop-blur-md border-2 border-wine_orange hover:bg-wine_orange text-wine_orange_deep hover:text-white text-xs sm:text-sm font-bold shadow-xl transition-all cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18"/></svg>
         <span>${isEn ? 'Cart' : 'Kosár'} (<span data-cart-badge>0</span>)</span>
       </button>
-      <a href="${esc(SITE_DATA.contact.phoneHref)}" data-phone-track class="inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-full bg-gradient-to-r from-wine_orange to-wine_orange_dark hover:from-wine_orange_deep hover:to-charcoal text-white text-xs sm:text-sm font-bold shadow-xl transition-all hover:-translate-y-0.5">
-        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      <a href="${esc(SITE_DATA.contact.phoneHref)}" data-phone-track class="inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-full bg-white/95 backdrop-blur-md border-2 border-wine_orange hover:bg-charcoal hover:border-charcoal text-charcoal hover:text-white text-xs sm:text-sm font-bold shadow-xl transition-all hover:-translate-y-0.5">
+        <svg class="w-4 h-4 text-wine_orange_dark" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
         <span class="hidden sm:inline">${esc(SITE_DATA.contact.phoneDisplay)}</span>
         <span class="sm:hidden">${isEn ? 'Call' : 'Hívás'}</span>
       </a>
     </div>
   `;
+
+  const floatingContainer = document.getElementById('floatingCtaContainer');
+  const footerEl = document.getElementById('footer');
+  if (floatingContainer && footerEl && 'IntersectionObserver' in window) {
+    const footerObserver = new IntersectionObserver(
+      (entries) => {
+        const atBottom = entries[0]?.isIntersecting;
+        floatingContainer.classList.toggle('opacity-0', Boolean(atBottom));
+        floatingContainer.classList.toggle('pointer-events-none', Boolean(atBottom));
+        floatingContainer.classList.toggle('translate-y-3', Boolean(atBottom));
+      },
+      { threshold: 0.15 }
+    );
+    footerObserver.observe(footerEl);
+  }
 
   const syncFloating = (summary) => {
     const btn = document.getElementById('floatingCartBtn');
