@@ -31,6 +31,24 @@ function bindAddToCartButtons(root, lang) {
   );
 }
 
+function pageHeroBannerHtml({ eyebrow, title, subtitle = '', breadcrumbHtml = '' }) {
+  return `
+    <section class="relative pt-28 pb-14 wine-orange-hero text-white overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none opacity-20 mix-blend-multiply">
+        <img src="${esc(SITE_DATA.images.narrowHeroBg)}" alt="" class="w-full h-full object-cover">
+      </div>
+      <div class="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 space-y-3">
+        ${breadcrumbHtml}
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[1.5px] bg-white/20 backdrop-blur-sm border border-white/35 text-white">
+          ${esc(eyebrow)}
+        </span>
+        <h1 class="font-serif font-bold text-4xl sm:text-5xl text-white drop-shadow-sm">${esc(title)}</h1>
+        ${subtitle ? `<p class="text-white/95 max-w-2xl text-sm sm:text-base leading-relaxed">${esc(subtitle)}</p>` : ''}
+      </div>
+    </section>
+  `;
+}
+
 function renderContactSectionHtml(lang = 'hu') {
   const isEn = lang === 'en';
   return `
@@ -148,7 +166,7 @@ function bindContactForm(lang = 'hu') {
       feedback.textContent = isEn
         ? 'Your message has been sent! We will get back to you shortly.'
         : 'Az üzenetet sikeresen elküldtük! Hamarosan jelentkezünk a megadott elérhetőségeken.';
-      feedback.className = 'mt-5 rounded-2xl p-4 text-sm font-semibold text-center bg-emerald-50 text-emerald-800 border border-emerald-200';
+      feedback.className = 'mt-5 rounded-2xl p-4 text-sm font-semibold text-center bg-amber-50 text-wine_orange_deep border border-wine_orange/40';
       feedback.classList.remove('hidden');
       form.reset();
       trackEvent('generate_lead', { source: 'contact_form' });
@@ -195,10 +213,10 @@ function productCardHtml(p, qtyInCart, lang) {
           out
             ? `<button disabled class="px-5 py-2.5 rounded-full bg-parchment text-slate_copy text-xs font-bold uppercase tracking-wider cursor-not-allowed">${isEn ? 'Sold out' : 'Elfogyott'}</button>`
             : qtyInCart > 0
-            ? `<div class="inline-flex items-center gap-2 bg-charcoal text-white rounded-full px-2 py-1.5 shadow-sm">
-                 <button type="button" data-card-dec="${esc(p.id)}" class="w-7 h-7 rounded-full hover:bg-wine_orange font-bold cursor-pointer">-</button>
+            ? `<div class="inline-flex items-center gap-2 bg-wine_orange text-white rounded-full px-2 py-1.5 shadow-sm">
+                 <button type="button" data-card-dec="${esc(p.id)}" class="w-7 h-7 rounded-full hover:bg-wine_orange_deep font-bold cursor-pointer">-</button>
                  <span class="text-xs font-bold min-w-[20px] text-center">${qtyInCart}</span>
-                 <button type="button" data-card-inc="${esc(p.id)}" class="w-7 h-7 rounded-full hover:bg-wine_orange font-bold cursor-pointer">+</button>
+                 <button type="button" data-card-inc="${esc(p.id)}" class="w-7 h-7 rounded-full hover:bg-wine_orange_deep font-bold cursor-pointer">+</button>
                </div>`
             : `<button type="button" data-add-product="${esc(p.id)}" class="btn-primary !px-5 !py-2.5 !text-xs">
                  ${isEn ? 'Add to Cart' : 'Kosárba'}
@@ -220,36 +238,35 @@ export function renderHome(lang = 'hu') {
   const posts = BLOG_POSTS.filter((p) => (p.language || 'hu') === lang).slice(0, 2);
 
   mount.innerHTML = `
-    <!-- Atmospheric Wine&Sofi Hero (Original sky/sunset vineyard + luxury amber-charcoal scrim) -->
-    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden bg-charcoal text-white">
-      <div class="absolute inset-0 z-0">
-        <img src="${esc(SITE_DATA.images.heroBg)}" alt="Badacsony" class="w-full h-full object-cover opacity-70">
-        <div class="absolute inset-0" style="background: linear-gradient(110deg, rgba(29, 29, 27, 0.82) 0%, rgba(29, 29, 27, 0.52) 55%, rgba(208, 124, 31, 0.35) 100%);"></div>
+    <!-- Signature Wine&Sofi Sunset Orange Hero -->
+    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden wine-orange-hero text-white">
+      <div class="absolute inset-0 z-0 pointer-events-none opacity-20 mix-blend-multiply">
+        <img src="${esc(SITE_DATA.images.heroBg)}" alt="Badacsony" class="w-full h-full object-cover">
       </div>
 
       <div class="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[1.5px] bg-black/35 backdrop-blur-md text-champagne_light border border-wine_orange/60">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[1.5px] bg-white/20 backdrop-blur-md text-white border border-white/35">
             ${esc(h.eyebrow)}
           </span>
           <h1 class="font-serif font-bold text-white text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.1] tracking-tight drop-shadow-sm">
-            ${esc(h.title)} <span class="text-wine_orange italic font-semibold">${esc(h.titleAccent)}</span>
+            ${esc(h.title)} <span class="text-champagne_light italic font-semibold">${esc(h.titleAccent)}</span>
           </h1>
           <p class="text-white/95 text-base sm:text-[17px] leading-relaxed max-w-xl mx-auto lg:mx-0">
             ${esc(h.subtitle)}
           </p>
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
-            <a href="${esc(h.primaryCta.href)}" class="btn-orange">${esc(h.primaryCta.label)}</a>
+            <a href="${esc(h.primaryCta.href)}" class="btn-hero-white">${esc(h.primaryCta.label)}</a>
             ${
               bundle
-                ? `<button type="button" data-add-product="${esc(bundle.id)}" data-open-on-add class="px-6 py-3.5 rounded-full border border-white/40 bg-white/15 backdrop-blur-md hover:bg-white hover:text-charcoal text-white text-xs sm:text-sm font-semibold uppercase tracking-[1.2px] transition-all cursor-pointer">${esc(h.bundleCta.label)}</button>`
+                ? `<button type="button" data-add-product="${esc(bundle.id)}" data-open-on-add class="px-6 py-3.5 rounded-full border border-white/55 bg-white/15 backdrop-blur-md hover:bg-charcoal hover:border-charcoal text-white text-xs sm:text-sm font-semibold uppercase tracking-[1.2px] transition-all cursor-pointer">${esc(h.bundleCta.label)}</button>`
                 : ''
             }
           </div>
-          <div class="grid grid-cols-2 sm:flex sm:flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2.5 pt-2 text-xs sm:text-sm text-white/90">
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2.5 pt-2 text-xs sm:text-sm text-white/95 font-medium">
             ${h.highlights
               .map(
-                (item) => `<span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-wine_orange"></span>${esc(item)}</span>`
+                (item) => `<span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>${esc(item)}</span>`
               )
               .join('')}
           </div>
@@ -259,11 +276,11 @@ export function renderHome(lang = 'hu') {
           ${h.bottles
             .map(
               (b) => `
-            <a href="${esc(h.primaryCta.href)}" class="group flex flex-col items-center text-center bg-white/15 backdrop-blur-md border border-white/20 hover:border-wine_orange rounded-3xl p-3 sm:p-4 transition-all hover:-translate-y-1">
-              <img src="${esc(b.image)}" alt="${esc(b.name)}" class="h-36 sm:h-48 w-auto object-contain mb-3 drop-shadow-xl">
+            <a href="${esc(h.primaryCta.href)}" class="group flex flex-col items-center text-center bg-white/95 border border-white/60 hover:border-charcoal rounded-3xl p-3 sm:p-4 shadow-xl transition-all hover:-translate-y-1">
+              <img src="${esc(b.image)}" alt="${esc(b.name)}" class="h-36 sm:h-48 w-auto object-contain mb-3">
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider text-white ${esc(b.colorClass)} mb-1">${esc(b.grape)}</span>
-              <div class="font-serif font-bold text-xs sm:text-sm text-white">${esc(b.name)}</div>
-              <div class="text-[11px] text-champagne_light font-semibold mt-0.5">${esc(b.price)}</div>
+              <div class="font-serif font-bold text-xs sm:text-sm text-ink">${esc(b.name)}</div>
+              <div class="text-[11px] text-wine_orange_deep font-bold mt-0.5">${esc(b.price)}</div>
             </a>`
             )
             .join('')}
@@ -283,7 +300,7 @@ export function renderHome(lang = 'hu') {
 
         ${
           bundle
-            ? `<div class="bg-white border-2 border-wine_orange/40 rounded-3xl p-6 sm:p-8 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            ? `<div class="bg-white border-2 border-wine_orange/45 rounded-3xl p-6 sm:p-8 shadow-md grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                  <div class="lg:col-span-3 flex justify-center bg-linen rounded-2xl p-4">
                    <img src="${esc(bundle.image)}" alt="${esc(bundle.title)}" class="h-44 object-contain">
                  </div>
@@ -311,9 +328,9 @@ export function renderHome(lang = 'hu') {
     <section class="py-16 sm:py-20 bg-gradient-to-r from-wine_orange to-wine_orange_dark text-white reveal-section">
       <div class="max-w-[1200px] mx-auto px-5 sm:px-8 space-y-10">
         <div class="text-center max-w-2xl mx-auto">
-          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[1.5px] bg-black/20 border border-white/25 text-white mb-3">${esc(hs.experiencesEyebrow)}</span>
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[1.5px] bg-white/20 border border-white/30 text-white mb-3">${esc(hs.experiencesEyebrow)}</span>
           <h2 class="font-serif font-bold text-3xl sm:text-4xl text-white">${esc(hs.experiencesTitle)}</h2>
-          <div class="w-12 h-[3px] bg-white/70 rounded-full mx-auto mt-3"></div>
+          <div class="w-12 h-[3px] bg-white/75 rounded-full mx-auto mt-3"></div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -400,7 +417,7 @@ export function renderHome(lang = 'hu') {
                   <h3 class="title text-xl sm:text-2xl mb-2">${esc(post.title)}</h3>
                   <p class="basic-text text-sm line-clamp-3">${esc(post.summary)}</p>
                 </div>
-                <a href="${esc(post.slug)}" class="text-xs font-bold uppercase tracking-wider text-charcoal hover:text-wine_orange_dark">${isEn ? 'Read article' : 'Elolvasom'} &rarr;</a>
+                <a href="${esc(post.slug)}" class="text-xs font-bold uppercase tracking-wider text-wine_orange_deep hover:text-charcoal">${isEn ? 'Read article' : 'Elolvasom'} &rarr;</a>
               </div>
             </article>`
             )
@@ -456,23 +473,13 @@ export function renderShop(lang = 'hu') {
       ];
 
   mount.innerHTML = `
-    <section class="relative pt-28 pb-14 bg-charcoal text-white">
-      <div class="absolute inset-0 opacity-40"><img src="${esc(SITE_DATA.images.narrowHeroBg)}" alt="" class="w-full h-full object-cover"></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/70 to-wine_orange_dark/35"></div>
-      <div class="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 space-y-4">
-        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[1.5px] bg-black/30 border border-wine_orange/50 text-champagne_light">
-          ${isEn ? 'Direct from Badacsony · Online Card & Pickup' : 'Közvetlenül Badacsonyból · Bankkártya & Személyes átvétel'}
-        </span>
-        <h1 class="font-serif font-bold text-4xl sm:text-5xl text-white">${isEn ? 'Wine&Sofi Wine Boutique' : 'Wine&Sofi Borbutik'}</h1>
-        <p class="text-white/90 max-w-2xl text-sm sm:text-base leading-relaxed">
-          ${
-            isEn
-              ? 'Order limited numbered vintages with online card checkout (Apple/Google Pay) or free pickup in Badacsony, Budapest & Szeged.'
-              : 'Rendelj limitált, számozott badacsonyi tételeket gyors online bankkártyás fizetéssel, vagy ingyenes személyes átvétellel Badacsonyban, Budapesten és Szegeden.'
-          }
-        </p>
-      </div>
-    </section>
+    ${pageHeroBannerHtml({
+      eyebrow: isEn ? 'Direct from Badacsony · Online Card & Pickup' : 'Közvetlenül Badacsonyból · Bankkártya & Személyes átvétel',
+      title: isEn ? 'Wine&Sofi Wine Boutique' : 'Wine&Sofi Borbutik',
+      subtitle: isEn
+        ? 'Order limited numbered vintages with online card checkout (Apple/Google Pay) or free pickup in Badacsony, Budapest & Szeged.'
+        : 'Rendelj limitált, számozott badacsonyi tételeket gyors online bankkártyás fizetéssel, vagy ingyenes személyes átvétellel Badacsonyban, Budapesten és Szegeden.'
+    })}
 
     <section class="py-12 sm:py-16 bg-linen">
       <div class="max-w-[1200px] mx-auto px-5 sm:px-8 space-y-8">
@@ -485,7 +492,7 @@ export function renderShop(lang = 'hu') {
             .map(
               (c) =>
                 `<button type="button" data-cat="${esc(c.id)}" class="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                  c.id === 'all' ? 'bg-charcoal text-white shadow-sm' : 'bg-white text-charcoal border border-parchment hover:border-wine_orange'
+                  c.id === 'all' ? 'bg-wine_orange text-white shadow-sm' : 'bg-white text-charcoal border border-parchment hover:border-wine_orange'
                 }">${esc(c.label)}</button>`
             )
             .join('')}
@@ -494,15 +501,15 @@ export function renderShop(lang = 'hu') {
         <!-- Products Grid -->
         <div id="shopGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-        <!-- B2B Corporate Gift Banner (Signature Wine&Sofi Sunset Orange Gradient!) -->
+        <!-- B2B Corporate Gift Banner -->
         <div class="bg-gradient-to-r from-wine_orange to-wine_orange_dark text-white rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center shadow-lg">
           <div class="lg:col-span-8 space-y-2.5">
-            <span class="inline-block px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-[1.4px] bg-black/20 border border-white/25 text-white">${esc(b2b.eyebrow)}</span>
+            <span class="inline-block px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-[1.4px] bg-white/20 border border-white/30 text-white">${esc(b2b.eyebrow)}</span>
             <h2 class="font-serif font-bold text-2xl sm:text-3xl text-white">${esc(b2b.title)}</h2>
             <p class="text-white/95 text-sm leading-relaxed">${esc(b2b.description)}</p>
           </div>
           <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
-            <button type="button" id="b2bQuoteBtn" class="btn-primary w-full sm:w-auto !bg-charcoal hover:!bg-white hover:!text-charcoal">${esc(b2b.ctaLabel)}</button>
+            <button type="button" id="b2bQuoteBtn" class="btn-hero-white w-full sm:w-auto">${esc(b2b.ctaLabel)}</button>
             <a href="${esc(SITE_DATA.contact.phoneHref)}" class="text-xs font-semibold text-white hover:underline">${esc(SITE_DATA.contact.phoneDisplay)}</a>
           </div>
         </div>
@@ -533,7 +540,7 @@ export function renderShop(lang = 'hu') {
     if (giftBanner) {
       if (summary.giftWrapEligible) {
         giftBanner.innerHTML = `
-          <div class="text-sm font-semibold text-emerald-700">✓ ${isEn ? 'You have 3+ bottles! Complimentary gift wrapping is unlocked.' : 'Gratulálunk! Elérted a 3+ palackot — az ajándék díszcsomagolás jár a rendelésedhez.'}</div>
+          <div class="text-sm font-semibold text-wine_orange_deep">✓ ${isEn ? 'You have 3+ bottles! Complimentary gift wrapping is unlocked.' : 'Gratulálunk! Elérted a 3+ palackot — az ajándék díszcsomagolás jár a rendelésedhez.'}</div>
           <button type="button" data-open-cart class="btn-orange !px-5 !py-2 !text-xs w-fit">${isEn ? 'Open Cart' : 'Kosár megnyitása'} (${summary.totalCount})</button>
         `;
       } else {
@@ -569,7 +576,7 @@ export function renderShop(lang = 'hu') {
       document.querySelectorAll('#shopFilterBar [data-cat]').forEach((b) => {
         const active = b.getAttribute('data-cat') === activeCategory;
         b.className = active
-          ? 'px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer bg-charcoal text-white shadow-sm'
+          ? 'px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer bg-wine_orange text-white shadow-sm'
           : 'px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer bg-white text-charcoal border border-parchment hover:border-wine_orange';
       });
       paintShop(getCartSummary(lang));
@@ -597,19 +604,15 @@ export function renderContentPage(lang = 'hu', slug = '') {
   }
 
   mount.innerHTML = `
-    <section class="relative pt-28 pb-14 bg-charcoal text-white">
-      <div class="absolute inset-0 opacity-40"><img src="${esc(SITE_DATA.images.narrowHeroBg)}" alt="" class="w-full h-full object-cover"></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/70 to-wine_orange_dark/35"></div>
-      <div class="relative z-10 max-w-[1000px] mx-auto px-5 sm:px-8 space-y-3">
-        <span class="inline-flex px-4 py-1 rounded-full text-xs font-bold uppercase tracking-[1.4px] bg-black/30 border border-wine_orange/50 text-champagne_light">Wine&amp;Sofi</span>
-        <h1 class="font-serif font-bold text-4xl sm:text-5xl text-white">${esc(page.title)}</h1>
-        <p class="text-white/90 text-base leading-relaxed max-w-2xl">${esc(page.summary || '')}</p>
-      </div>
-    </section>
+    ${pageHeroBannerHtml({
+      eyebrow: 'Wine&Sofi',
+      title: page.title,
+      subtitle: page.summary || ''
+    })}
 
     <section class="py-12 sm:py-16 bg-linen">
       <div class="max-w-[1000px] mx-auto px-5 sm:px-8">
-        <div class="bg-white border border-parchment rounded-3xl p-6 sm:p-10 shadow-sm prose prose-slate max-w-none prose-headings:font-serif prose-headings:text-ink">
+        <div class="bg-white border border-parchment rounded-3xl p-6 sm:p-10 shadow-sm prose prose-slate max-w-none prose-headings:font-serif prose-headings:text-ink prose-strong:text-ink">
           ${page.html}
         </div>
       </div>
@@ -627,14 +630,10 @@ export function renderBlogList(lang = 'hu') {
   const posts = BLOG_POSTS.filter((p) => (p.language || 'hu') === lang);
 
   mount.innerHTML = `
-    <section class="relative pt-28 pb-14 bg-charcoal text-white">
-      <div class="absolute inset-0 opacity-40"><img src="${esc(SITE_DATA.images.narrowHeroBg)}" alt="" class="w-full h-full object-cover"></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/70 to-wine_orange_dark/35"></div>
-      <div class="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 space-y-3">
-        <span class="inline-flex px-4 py-1 rounded-full text-xs font-bold uppercase tracking-[1.4px] bg-black/30 border border-wine_orange/50 text-champagne_light">${isEn ? 'Vineyard Journal' : 'Borászati napló'}</span>
-        <h1 class="font-serif font-bold text-4xl sm:text-5xl text-white">Blog</h1>
-      </div>
-    </section>
+    ${pageHeroBannerHtml({
+      eyebrow: isEn ? 'Vineyard Journal' : 'Borászati napló',
+      title: 'Blog'
+    })}
 
     <section class="py-14 bg-linen">
       <div class="max-w-[1200px] mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -673,22 +672,22 @@ export function renderBlogPost(lang = 'hu', slug = '') {
   const blogHref = isEn ? '/en/blog' : '/blog';
   const shopHref = isEn ? '/en/wines' : '/borok';
 
+  const breadcrumbHtml = `
+    <nav class="text-xs text-white/85 flex flex-wrap items-center gap-2 pb-1">
+      <a href="${esc(homeHref)}" class="hover:underline">${isEn ? 'Home' : 'Kezdőlap'}</a>
+      <span>/</span>
+      <a href="${esc(blogHref)}" class="hover:underline">Blog</a>
+      <span>/</span>
+      <span class="font-semibold">${esc(post.title)}</span>
+    </nav>
+  `;
+
   mount.innerHTML = `
-    <section class="relative pt-28 pb-12 bg-charcoal text-white">
-      <div class="absolute inset-0 opacity-35"><img src="${esc(SITE_DATA.images.narrowHeroBg)}" alt="" class="w-full h-full object-cover"></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/70 to-wine_orange_dark/35"></div>
-      <div class="relative z-10 max-w-[960px] mx-auto px-5 sm:px-8 space-y-4">
-        <nav class="text-xs text-white/75 flex flex-wrap items-center gap-2">
-          <a href="${esc(homeHref)}" class="hover:text-wine_orange">${isEn ? 'Home' : 'Kezdőlap'}</a>
-          <span>/</span>
-          <a href="${esc(blogHref)}" class="hover:text-wine_orange">Blog</a>
-          <span>/</span>
-          <span class="text-champagne_light">${esc(post.title)}</span>
-        </nav>
-        <div class="text-xs font-bold uppercase tracking-wider text-wine_orange">${esc(post.date)} · ${isEn ? 'Winery Blog' : 'Borászati blog'}</div>
-        <h1 class="font-serif font-bold text-3xl sm:text-5xl text-white leading-tight">${esc(post.title)}</h1>
-      </div>
-    </section>
+    ${pageHeroBannerHtml({
+      eyebrow: `${post.date} · ${isEn ? 'Winery Blog' : 'Borászati blog'}`,
+      title: post.title,
+      breadcrumbHtml
+    })}
 
     <section class="py-12 sm:py-16 bg-linen">
       <div class="max-w-[960px] mx-auto px-5 sm:px-8 space-y-8">
@@ -702,10 +701,10 @@ export function renderBlogPost(lang = 'hu', slug = '') {
 
         <div class="bg-gradient-to-r from-wine_orange to-wine_orange_dark text-white rounded-3xl p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
           <div>
-            <div class="text-xs uppercase tracking-wider text-white/85 font-bold">${isEn ? 'Taste Badacsony at Home' : 'Kóstold meg Badacsonyt otthon!'}</div>
+            <div class="text-xs uppercase tracking-wider text-white/90 font-bold">${isEn ? 'Taste Badacsony at Home' : 'Kóstold meg Badacsonyt otthon!'}</div>
             <div class="font-serif text-xl sm:text-2xl font-bold mt-1">${isEn ? 'Explore our limited volcanic wines' : 'Fedezd fel limitált palackszámú borainkat'}</div>
           </div>
-          <a href="${esc(shopHref)}" class="btn-primary !bg-charcoal hover:!bg-white hover:!text-charcoal shrink-0">${isEn ? 'Visit Wine Boutique' : 'Irány a Borbutik'}</a>
+          <a href="${esc(shopHref)}" class="btn-hero-white shrink-0">${isEn ? 'Visit Wine Boutique' : 'Irány a Borbutik'}</a>
         </div>
       </div>
     </section>
@@ -718,14 +717,10 @@ export function renderContactPage(lang = 'hu') {
   const isEn = lang === 'en';
 
   mount.innerHTML = `
-    <section class="relative pt-28 pb-14 bg-charcoal text-white">
-      <div class="absolute inset-0 opacity-40"><img src="${esc(SITE_DATA.images.narrowHeroBg)}" alt="" class="w-full h-full object-cover"></div>
-      <div class="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/70 to-wine_orange_dark/35"></div>
-      <div class="relative z-10 max-w-[1200px] mx-auto px-5 sm:px-8 space-y-3">
-        <span class="inline-flex px-4 py-1 rounded-full text-xs font-bold uppercase tracking-[1.4px] bg-black/30 border border-wine_orange/50 text-champagne_light">Badacsony · ${esc(SITE_DATA.brand.winemaker)}</span>
-        <h1 class="font-serif font-bold text-4xl sm:text-5xl text-white">${isEn ? 'Contact Us' : 'Kapcsolat'}</h1>
-      </div>
-    </section>
+    ${pageHeroBannerHtml({
+      eyebrow: `Badacsony · ${SITE_DATA.brand.winemaker}`,
+      title: isEn ? 'Contact Us' : 'Kapcsolat'
+    })}
 
     <section class="py-12 bg-linen">
       <div class="max-w-[1200px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
@@ -761,7 +756,7 @@ export function renderOrderSuccess(lang = 'hu') {
     <section class="pt-36 pb-24 bg-linen">
       <div class="max-w-xl mx-auto px-5 text-center">
         <div class="bg-white border border-wine_orange rounded-3xl p-8 sm:p-10 shadow-md space-y-5">
-          <div class="w-16 h-16 mx-auto rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center text-3xl">✓</div>
+          <div class="w-16 h-16 mx-auto rounded-full bg-wine_orange/15 text-wine_orange_deep flex items-center justify-center text-3xl">✓</div>
           <h1 class="title text-3xl sm:text-4xl">${isEn ? 'Thank you for your order!' : 'Köszönjük a rendelésed!'}</h1>
           <p class="basic-text">
             ${

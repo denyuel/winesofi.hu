@@ -38,36 +38,40 @@ body {
   }
 
   .eyebrow-pill {
-    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[1.5px] bg-wine_orange/15 text-wine_orange_dark border border-wine_orange/30;
+    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[1.5px] bg-wine_orange/15 text-wine_orange_deep border border-wine_orange/35;
   }
 
   .section-divider {
-    @apply w-12 h-[3px] bg-gradient-to-r from-wine_orange to-champagne rounded-full mx-auto mt-3;
+    @apply w-12 h-[3px] bg-gradient-to-r from-wine_orange to-wine_orange_dark rounded-full mx-auto mt-3;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-charcoal hover:bg-wine_orange_dark text-white text-xs sm:text-sm font-semibold uppercase tracking-[1.4px] transition-all shadow-md hover:-translate-y-0.5 cursor-pointer;
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-wine_orange to-wine_orange_dark hover:from-wine_orange_deep hover:to-charcoal text-white text-xs sm:text-sm font-bold uppercase tracking-[1.4px] transition-all shadow-md hover:-translate-y-0.5 cursor-pointer;
   }
 
   .btn-orange {
-    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-wine_orange to-wine_orange_dark hover:from-charcoal hover:to-charcoal text-white text-xs sm:text-sm font-bold uppercase tracking-[1.4px] transition-all shadow-lg hover:-translate-y-0.5 cursor-pointer;
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-wine_orange to-wine_orange_dark hover:from-wine_orange_deep hover:to-charcoal text-white text-xs sm:text-sm font-bold uppercase tracking-[1.4px] transition-all shadow-lg hover:-translate-y-0.5 cursor-pointer;
   }
 
-  .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-wine_orange via-[#E5A93B] to-champagne hover:from-white hover:to-white text-charcoal text-xs sm:text-sm font-bold uppercase tracking-[1.4px] transition-all shadow-lg hover:-translate-y-0.5 cursor-pointer;
+  .btn-hero-white {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-charcoal text-wine_orange_deep hover:text-white text-xs sm:text-sm font-bold uppercase tracking-[1.4px] transition-all shadow-lg hover:-translate-y-0.5 cursor-pointer;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-parchment bg-white hover:border-wine_orange hover:text-wine_orange_dark text-charcoal text-xs sm:text-sm font-semibold uppercase tracking-[1.2px] transition-all cursor-pointer;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-parchment bg-white hover:border-wine_orange hover:text-wine_orange_deep text-charcoal text-xs sm:text-sm font-semibold uppercase tracking-[1.2px] transition-all cursor-pointer;
   }
 }
 
 .navbar-scrolled {
-  background-color: rgba(250, 249, 246, 0.94);
+  background-color: rgba(255, 252, 247, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-  border-bottom: 1px solid #E6E1D6;
+  box-shadow: 0 4px 20px rgba(208, 124, 31, 0.08);
+  border-bottom: 1px solid #EADFD0;
+}
+
+.wine-orange-hero {
+  background: linear-gradient(120deg, #B86412 0%, #D07C1F 45%, #F49716 100%);
 }
 
 .reveal-section {
@@ -89,9 +93,8 @@ body {
   }
 }
 
-/* CookieConsent Wine&Sofi orange & charcoal theme */
 #cc-main {
-  --cc-btn-primary-bg: #1D1D1B;
-  --cc-btn-primary-hover-bg: #D07C1F;
+  --cc-btn-primary-bg: #D07C1F;
+  --cc-btn-primary-hover-bg: #B86412;
   --cc-btn-primary-color: #FFFFFF;
 }

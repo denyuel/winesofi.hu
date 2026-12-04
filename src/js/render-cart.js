@@ -36,7 +36,7 @@ export function renderCartDrawer(lang = 'hu') {
   const isEn = lang === 'en';
 
   mount.innerHTML = `
-    <div id="cartDrawerBackdrop" class="hidden fixed inset-0 z-[105] bg-charcoal/60 backdrop-blur-sm justify-end">
+    <div id="cartDrawerBackdrop" class="hidden fixed inset-0 z-[105] bg-charcoal/55 backdrop-blur-sm justify-end">
       <aside class="bg-linen w-full max-w-lg h-full flex flex-col shadow-2xl border-l border-parchment overflow-hidden">
         <div class="px-6 py-5 bg-white border-b border-parchment flex items-center justify-between">
           <div>
@@ -103,11 +103,11 @@ export function renderCartDrawer(lang = 'hu') {
              }
            </div>`
         : !hasGiftWrap
-        ? `<div class="bg-wine_orange/10 border border-wine_orange rounded-2xl p-3.5 flex items-center justify-between gap-3 text-xs">
+        ? `<div class="bg-wine_orange/15 border border-wine_orange rounded-2xl p-3.5 flex items-center justify-between gap-3 text-xs">
              <span class="font-semibold text-ink">${isEn ? 'Unlocked: Free luxury gift wrapping!' : 'Elérve: Ajándék díszcsomagolás (0 Ft)!'}</span>
-             <button type="button" data-add-giftwrap class="px-3 py-1.5 rounded-full bg-charcoal text-white font-semibold cursor-pointer shrink-0">${isEn ? '+ Add free' : '+ Hozzáadom'}</button>
+             <button type="button" data-add-giftwrap class="px-3 py-1.5 rounded-full bg-wine_orange text-white font-semibold cursor-pointer shrink-0">${isEn ? '+ Add free' : '+ Hozzáadom'}</button>
            </div>`
-        : `<div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-xs font-semibold text-emerald-800">
+        : `<div class="bg-amber-50 border border-wine_orange/50 rounded-2xl p-3 text-xs font-semibold text-wine_orange_deep">
              ✓ ${isEn ? 'Complimentary gift wrapping included!' : 'Ajándék díszcsomagolás aktiválva!'}
            </div>`;
 
@@ -234,7 +234,7 @@ export function renderCartDrawer(lang = 'hu') {
     const showFeedback = (msg, ok = false) => {
       feedback.textContent = msg;
       feedback.className = ok
-        ? 'rounded-xl p-3 text-xs leading-relaxed bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold'
+        ? 'rounded-xl p-3 text-xs leading-relaxed bg-amber-50 text-wine_orange_deep border border-wine_orange/40 font-semibold'
         : 'rounded-xl p-3 text-xs leading-relaxed bg-wine_orange/10 text-ink border border-wine_orange font-medium';
       feedback.classList.remove('hidden');
     };
