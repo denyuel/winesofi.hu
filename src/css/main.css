@@ -1,0 +1,93 @@
+@import "@fontsource/playfair-display/600.css";
+@import "@fontsource/playfair-display/700.css";
+@import "@fontsource/playfair-display/600-italic.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/kaushan-script/400.css";
+@import "vanilla-cookieconsent/dist/cookieconsent.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FAF9F6;
+  color: #545B51;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .title {
+    @apply font-serif font-bold text-vine leading-tight tracking-tight;
+  }
+
+  .basic-text {
+    @apply text-[15px] font-normal leading-relaxed font-sans text-slate_copy;
+  }
+
+  .bold-text {
+    @apply text-[15px] font-semibold leading-relaxed font-sans text-vine;
+  }
+
+  .eyebrow-pill {
+    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-[1.5px] bg-champagne/15 text-amber_wine_dark border border-champagne/30;
+  }
+
+  .section-divider {
+    @apply w-12 h-[3px] bg-champagne rounded-full mx-auto mt-3;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-vine hover:bg-amber_wine text-white text-xs sm:text-sm font-semibold uppercase tracking-[1.4px] transition-all shadow-md hover:-translate-y-0.5 cursor-pointer;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-champagne hover:bg-white text-vine text-xs sm:text-sm font-bold uppercase tracking-[1.4px] transition-all shadow-lg hover:-translate-y-0.5 cursor-pointer;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-parchment bg-white hover:border-champagne hover:text-vine text-vine text-xs sm:text-sm font-semibold uppercase tracking-[1.2px] transition-all cursor-pointer;
+  }
+}
+
+.navbar-scrolled {
+  background-color: rgba(250, 249, 246, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 20px rgba(30, 36, 28, 0.06);
+  border-bottom: 1px solid #E6E2D8;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* CookieConsent luxury theme override */
+#cc-main {
+  --cc-btn-primary-bg: #1E241C;
+  --cc-btn-primary-hover-bg: #C97A2B;
+  --cc-btn-primary-color: #FFFFFF;
+}

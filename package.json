@@ -1,43 +1,29 @@
 {
   "name": "winesofi",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "winesofi",
+  "type": "module",
+  "description": "Wine&Sofi Boutique Winery — Badacsony",
   "author": "Daniel Borbas <denyuel@gmail.com>",
-  "keywords": [
-    "gatsby"
-  ],
   "scripts": {
-    "develop": "gatsby develop",
-    "start": "gatsby develop",
-    "build": "gatsby build",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean"
+    "generate": "node scripts/generate-site.mjs",
+    "dev": "node scripts/generate-site.mjs && vite --open",
+    "start": "npm run dev",
+    "build": "node scripts/generate-site.mjs && vite build",
+    "preview": "vite preview --open"
   },
   "dependencies": {
-    "@fontsource/cormorant-sc": "^5.0.19",
-    "@fontsource/kaushan-script": "^5.0.19",
-    "@formspark/use-formspark": "^0.1.39",
-    "@tailwindcss/typography": "^0.5.10",
-    "gatsby": "^5.13.2",
-    "gatsby-plugin-google-analytics": "^5.13.1",
-    "gatsby-plugin-image": "^3.13.1",
-    "gatsby-plugin-postcss": "^6.13.1",
-    "gatsby-plugin-sharp": "^5.13.1",
-    "gatsby-plugin-sitemap": "^6.13.1",
-    "gatsby-source-filesystem": "^5.13.1",
-    "gatsby-transformer-remark": "^6.13.1",
-    "gatsby-transformer-sharp": "^5.13.1",
-    "js-cookie": "^3.0.5",
-    "postcss": "^8.4.33",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "tailwindcss": "^3.3.6",
+    "@fontsource/kaushan-script": "^5.1.0",
+    "@fontsource/playfair-display": "^5.1.0",
+    "@fontsource/plus-jakarta-sans": "^5.1.0",
     "vanilla-cookieconsent": "^3.0.1"
   },
-  "overrides": {
-    "camelcase": "5.3.1",
-    "lmdb": "^3.2.2",
-    "msgpackr": "^1.11.2"
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.15",
+    "autoprefixer": "^10.4.20",
+    "marked": "^15.0.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.1",
+    "vite": "^5.4.11"
   }
 }

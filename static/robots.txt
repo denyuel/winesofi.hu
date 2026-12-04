@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /rendeles-sikeres
+Disallow: /en/order-success
+Sitemap: https://winesofi.hu/sitemap.xml
